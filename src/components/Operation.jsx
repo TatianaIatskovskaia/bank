@@ -7,15 +7,22 @@ const Operation = () => {
     const dispatch = useDispatch();
 
     return (
-        <div>
-            <button onClick={() => dispatch(withdraw(sum))}>Withdraw</button>
+        <div className={'flex justify-center'}>
+            <button
+                className={'bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg'}
+                onClick={() => dispatch(withdraw(sum))}
+            >Withdraw</button>
             <input
+                className={'border rounded-lg mx-4 text-center font-bold text-white'}
                 onChange={e => setSum(+e.target.value)}
                 value={sum}
                 type="number"
                 min="0"
             />
-            <button onClick={() => dispatch(deposit(sum))}>Deposit</button>
+            <button
+                className={'bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg'}
+                onClick={() => dispatch(deposit(sum))}
+            >Deposit</button>
         </div>
     );
 };
